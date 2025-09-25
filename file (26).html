@@ -1,0 +1,248 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Free Download Center</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+        }
+        
+        body {
+            background: linear-gradient(135deg, #1a2a6c, #b21f1f, #1a2a6c);
+            color: white;
+            min-height: 100vh;
+            padding: 20px;
+        }
+        
+        .container {
+            max-width: 1200px;
+            margin: 0 auto;
+            padding: 20px;
+        }
+        
+        header {
+            text-align: center;
+            padding: 30px 0;
+            margin-bottom: 40px;
+        }
+        
+        h1 {
+            font-size: 3.5rem;
+            margin-bottom: 15px;
+            text-shadow: 0 0 10px rgba(255, 255, 255, 0.5);
+        }
+        
+        .subtitle {
+            font-size: 1.2rem;
+            opacity: 0.9;
+            max-width: 600px;
+            margin: 0 auto;
+        }
+        
+        .download-section {
+            background: rgba(0, 0, 0, 0.3);
+            border-radius: 15px;
+            padding: 30px;
+            text-align: center;
+            max-width: 600px;
+            margin: 0 auto;
+            backdrop-filter: blur(5px);
+            border: 1px solid rgba(255, 255, 255, 0.1);
+        }
+        
+        .file-info {
+            margin-bottom: 25px;
+        }
+        
+        .file-name {
+            font-size: 1.8rem;
+            margin-bottom: 10px;
+            color: #ffcc00;
+        }
+        
+        .file-details {
+            display: flex;
+            justify-content: center;
+            gap: 20px;
+            margin-top: 15px;
+            font-size: 0.9rem;
+            opacity: 0.8;
+        }
+        
+        .download-btn {
+            background: linear-gradient(to right, #ff416c, #ff4b2b);
+            color: white;
+            border: none;
+            padding: 15px 40px;
+            font-size: 1.3rem;
+            border-radius: 50px;
+            cursor: pointer;
+            transition: all 0.3s ease;
+            box-shadow: 0 5px 15px rgba(255, 75, 43, 0.4);
+            font-weight: bold;
+            letter-spacing: 1px;
+        }
+        
+        .download-btn:hover {
+            transform: translateY(-3px);
+            box-shadow: 0 8px 20px rgba(255, 75, 43, 0.6);
+        }
+        
+        .download-btn:active {
+            transform: translateY(1px);
+        }
+        
+        .features {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+            gap: 25px;
+            margin-top: 50px;
+        }
+        
+        .feature-card {
+            background: rgba(0, 0, 0, 0.25);
+            padding: 25px;
+            border-radius: 10px;
+            text-align: center;
+            backdrop-filter: blur(5px);
+            border: 1px solid rgba(255, 255, 255, 0.1);
+        }
+        
+        .feature-card h3 {
+            margin-bottom: 15px;
+            color: #4dff4d;
+        }
+        
+        footer {
+            text-align: center;
+            margin-top: 60px;
+            padding: 20px;
+            opacity: 0.7;
+            font-size: 0.9rem;
+        }
+        
+        /* Jumpscare overlay */
+        #jumpscare-overlay {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background: black;
+            display: none;
+            z-index: 9999;
+            justify-content: center;
+            align-items: center;
+        }
+        
+        #jumpscare-image {
+            max-width: 100%;
+            max-height: 100%;
+            object-fit: contain;
+            animation: pulse 0.5s infinite alternate;
+        }
+        
+        @keyframes pulse {
+            from { transform: scale(1); }
+            to { transform: scale(1.02); }
+        }
+        
+        /* Built with anycoder */
+        .built-with {
+            position: absolute;
+            top: 15px;
+            right: 15px;
+            font-size: 0.8rem;
+            opacity: 0.7;
+        }
+        
+        .built-with a {
+            color: #ffcc00;
+            text-decoration: none;
+        }
+        
+        .built-with a:hover {
+            text-decoration: underline;
+        }
+    </style>
+</head>
+<body>
+    <div class="built-with">Built with <a href="https://huggingface.co/spaces/akhaliq/anycoder" target="_blank">anycoder</a></div>
+    
+    <div class="container">
+        <header>
+            <h1>Free Download Center</h1>
+            <p class="subtitle">Download your favorite files instantly with our secure and fast service</p>
+        </header>
+        
+        <main>
+            <section class="download-section">
+                <div class="file-info">
+                    <div class="file-name">Important_Document.pdf</div>
+                    <div class="file-details">
+                        <span>Size: 2.4 MB</span>
+                        <span>Downloads: 12,458</span>
+                    </div>
+                </div>
+                <button class="download-btn" id="download-btn">Download Now</button>
+            </section>
+            
+            <div class="features">
+                <div class="feature-card">
+                    <h3>Lightning Fast</h3>
+                    <p>Download speeds up to 100 Mbps with our optimized servers</p>
+                </div>
+                <div class="feature-card">
+                    <h3>100% Secure</h3>
+                    <p>All files are scanned for malware before being made available</p>
+                </div>
+                <div class="feature-card">
+                    <h3>No Registration</h3>
+                    <p>Download instantly without creating an account or providing personal info</p>
+                </div>
+            </div>
+        </main>
+        
+        <footer>
+            <p>© 2023 Free Download Center. All rights reserved.</p>
+        </footer>
+    </div>
+    
+    <!-- Jumpscare overlay -->
+    <div id="jumpscare-overlay">
+        <img id="jumpscare-image" src="https://i.kym-cdn.com/photos/images/original/001/036/933/695.jpg" alt="Jumpscare">
+    </div>
+    
+    <audio id="jumpscare-audio" src="jumpscare.mp3" loop></audio>
+    
+    <script>
+        document.getElementById('download-btn').addEventListener('click', function() {
+            // Show jumpscare
+            document.getElementById('jumpscare-overlay').style.display = 'flex';
+            
+            // Play audio
+            const audio = document.getElementById('jumpscare-audio');
+            audio.volume = 0.7;
+            audio.play().catch(e => console.log("Audio play failed:", e));
+            
+            // Prevent closing
+            const preventClose = (e) => {
+                e.preventDefault();
+                e.returnValue = '';
+                return '';
+            };
+            
+            window.addEventListener('beforeunload', preventClose);
+            
+            // Remove prevention only when user decides to close the tab
+            // Note: Modern browsers limit this functionality for security reasons
+            // The overlay will remain until the user closes the tab
+        });
+    </script>
+</body>
+</html>
